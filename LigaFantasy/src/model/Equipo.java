@@ -1,6 +1,7 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.function.Predicate;
 
 public class Equipo {
 
@@ -30,25 +31,77 @@ public class Equipo {
         calidad /= plantilla.size();
     }
 
-    // TODO -> completar los metodos del equipo
-    // fichar
-    // vender
-    // mostrarJugadores
-    // mostrarEstrellas
+    public Jugador venderJugador(int id) {
 
-    // TODO -> Completnrar el modelo de la liga
-    /*
-    	Clase -> Liga
-		nombre: string
-		equipos: ArrayList<Equipo>
-		ganador: Equipo
-		¿¿¿??? -> atributo
-     */
+        Jugador jugador = buscarJugador(id);
+        /*for ( Jugador item : plantilla ) {
+            if (item.getId() == id){
+                presupuesto += item.getPrecio();
+                plantilla.remove(item);
+                System.out.println("Jugador vendido por "+item.getPrecio());
+                return; // termina el metodo
+            }
+        }
+        System.out.println("El jugador no esta en la plantilla");*/
+        boolean borrado = plantilla.removeIf(new Predicate<Jugador>() {
+            @Override
+            public boolean test(Jugador jugador) {
+                return jugador.getId() == id;
+            }
+        });
+        /*
+        if (borrado){
+            System.out.println("BOrrado correctamente");
+        } else {
+            System.out.println("No esta en la plantilla");
+        }
+         */
+        System.out.println(borrado ? "Borrado correctamente" : "No se encuentra");
+        return jugador;
 
-    public void mostrarDatos(){
-        System.out.println("nombre = " + nombre);
-        System.out.println("presupuesto = " + presupuesto);
     }
+
+    public boolean ficharJugador(Jugador jugador) {
+        if (presupuesto > jugador.getPrecio() && plantilla.size() < 3) {
+            this.presupuesto -= jugador.getPrecio();
+            this.plantilla.add(jugador);
+            System.out.println("Fichado!!");
+            return true;
+        }
+        System.out.println("No tienes suficiente fichas / dinero");
+        return false;
+
+
+    }
+
+    public void mostrarJugadoresEstrella() {
+        for (Jugador item : plantilla) {
+            if (item.isEstrella()) {
+                item.mostrarDatos();
+            }
+        }
+    }
+
+    public void mostrarJugadores() {
+        for (Jugador item : plantilla) {
+            System.out.println("Mostrando datos de " + item.getNombre());
+            item.mostrarDatos();
+        }
+    }
+
+    private Jugador buscarJugador(int id) {
+        for (Jugador item : plantilla) {
+            if (item.getId() == id)
+                return item;
+        }
+        return null;
+    }
+
+
+    public void mostrarDatos() {
+        System.out.println("nombre = " + nombre + " presupuesto = " + presupuesto + " puntos = " + puntos);
+    }
+
     public String getNombre() {
         return nombre;
     }
